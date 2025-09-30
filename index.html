@@ -16,6 +16,18 @@
             line-height: 1.6;
             color: #333;
             background-color: #fff;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 0;
+        }
+
+        .left-column {
+            grid-column: 1;
+            background-color: #2c3e50;
+        }
+
+        .right-column {
+            grid-column: 2;
         }
 
         .container {
@@ -29,19 +41,19 @@
             margin: 0 auto;
             padding: 0 20px;
         }
-        
+
         header {
             background-color: #2c3e50;
             color: white;
             padding: 2rem 0;
-            margin-bottom: 2rem;
         }
 
         .header-content {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 2rem;
-            flex-wrap: wrap;
+            gap: 1.5rem;
+            text-align: center;
         }
 
         .profile-photo {
@@ -56,35 +68,32 @@
         }
 
         .header-text h1 {
-            font-size: 2.5rem;
+            font-size: 2rem;
             margin-bottom: 0.5rem;
             font-weight: normal;
         }
 
         .header-text p {
-            font-size: 1.2rem;
+            font-size: 1rem;
             opacity: 0.9;
             margin-bottom: 0.5rem;
         }
 
         .contact-info {
-            font-size: 1rem;
+            font-size: 0.9rem;
             opacity: 0.8;
         }
 
         nav {
             background-color: #34495e;
             padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
         }
 
         nav ul {
             list-style: none;
             display: flex;
-            gap: 2rem;
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 0.5rem;
         }
 
         nav a {
@@ -93,6 +102,7 @@
             padding: 0.5rem 1rem;
             border-radius: 4px;
             transition: background-color 0.3s;
+            display: block;
         }
 
         nav a:hover {
@@ -210,17 +220,27 @@
             margin-top: 3rem;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 1024px) {
+            body {
+                grid-template-columns: 1fr;
+            }
+
+            .left-column {
+                grid-column: 1;
+            }
+
+            .right-column {
+                grid-column: 1;
+            }
+
             .header-content {
                 flex-direction: column;
                 text-align: center;
             }
 
-            .header-text h1 {
-                font-size: 2rem;
-            }
-
             nav ul {
+                flex-direction: row;
+                flex-wrap: wrap;
                 justify-content: center;
             }
 
@@ -231,155 +251,152 @@
     </style>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <div class="profile-photo"></div>
-                <div class="header-text">
-                    <h1>David Low</h1>
-                    <p>Senior Economist</p>
-                    <div class="contact-info">
-                        <p>Consumer Financial Protection Bureau</p>
-                        <p>Office of Research</p>
-                        <p>Email: low.david.chester@gmail.com</p>
+    <div class="left-column">
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="profile-photo"></div>
+                    <div class="header-text">
+                        <h1>David Low</h1>
+                        <p>Senior Economist</p>
+                        <div class="contact-info">
+                            <p>Consumer Financial Protection Bureau</p>
+                            <p>Office of Research</p>
+                            <p>Email: low.david.chester@gmail.com</p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </header>
+        </header>
 
-    <nav>
-        <div class="container">
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#publications">Academic Papers</a></li>
-                <li><a href="#cfpb-reports">CFPB Reports</a></li>
-            </ul>
-        </div>
-    </nav>
+        <nav>
+            <div class="container">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#publications">Academic Papers</a></li>
+                    <li><a href="#cfpb-reports">CFPB Reports</a></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
 
-    <main>
-        <div class="container-centered">
-            <section id="about">
-                <h2>About Me</h2>
-                <p>Hello! And welcome to my personal website! I'm a senior economist at the Consumer Financial Protection Bureau. Like all of us at the CFPB, I specialize in household finance. I have spent most of my time on mortgages and auto loans, but I've worked on a bunch of other topics ranging from overdraft and deposit advance products to the LIBOR transition. In my work I've been fortunate to analyze some incredibly innovative datasets, both for academic research and for policy work like rulemakings and public-facing reports. You can find some of my public work below. Please feel free to reach out at: david.low@cfpb.gov or low.david.chester@gmail.com.</p>
-            </section>
+    <div class="right-column">
+        <main>
+            <div class="container-centered">
+                <section id="about">
+                    <h2>About Me</h2>
+                    <p>Hello! And welcome to my personal website! I'm a senior economist at the Consumer Financial Protection Bureau. Like all of us at the CFPB, I specialize in household finance. I have spent most of my time on mortgages and auto loans, but I've worked on a bunch of other topics ranging from overdraft and deposit advance products to the LIBOR transition. In my work I've been fortunate to analyze some incredibly innovative datasets, both for academic research and for policy work like rulemakings and public-facing reports. You can find some of my public work below. Please feel free to reach out at: david.low@cfpb.gov or low.david.chester@gmail.com.</p>
+                </section>
 
-            <section id="publications">
-                <h2>Academic Working Papers</h2>
-                <div class="publications">
-                    <div class="publication">
-                        <h3>Expense Shocks Matter</h3>
-                        <div class="authors">Scott Fulford, David Low</div>
-                        <div class="journal">CFPB Office of Research Working Paper No. 24-08, November 2024</div>
-                        <p>Household liquidity shocks have major implications for many topics in economics. As a result, income shocks have been extensively studied, but expense shocks are usually neglected because they are hard to quantify. We use a survey linked to credit bureau records to measure the frequency, size, and financial implications of expense shocks.</p>
-                        <div class="links">
-                            <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5035531">SSRN</a>
+                <section id="publications">
+                    <h2>Academic Working Papers</h2>
+                    <div class="publications">
+                        <div class="publication">
+                            <h3>Expense Shocks Matter</h3>
+                            <div class="authors">Scott Fulford, David Low</div>
+                            <div class="journal">CFPB Office of Research Working Paper No. 24-08, November 2024</div>
+                            <p>Household liquidity shocks have major implications for many topics in economics. As a result, income shocks have been extensively studied, but expense shocks are usually neglected because they are hard to quantify. We use a survey linked to credit bureau records to measure the frequency, size, and financial implications of expense shocks.</p>
+                            <div class="links">
+                                <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5035531">SSRN</a>
+                            </div>
+                        </div>
+
+                        <div class="publication">
+                            <h3>An Empirically-Disciplined Theory of Mortgage Default</h3>
+                            <div class="authors">David Low</div>
+                            <div class="journal">CFPB Office of Research Working Paper No. 2021-01, August 2022<br><em>Revised and resubmitted to Review of Financial Studies</em></div>
+                            <p>This paper develops the first structural model of mortgage default in which, as in the data, abovewater default is surprisingly common while underwater default is surprisingly rare. Matching these facts has major policy implications and helps resolve several puzzles in the literature.</p>
+                            <div class="links">
+                                <a href="https://drive.google.com/file/d/1ezoEVk13qKGlV3TGDdU1JlsNvUuWjGET/view">Latest PDF</a>
+                            </div>
+                        </div>
+
+                        <div class="publication">
+                            <h3>What Triggers Mortgage Default? New Evidence from Linked Administrative and Survey Data</h3>
+                            <div class="authors">David Low</div>
+                            <div class="journal">CFPB Office of Research Working Paper No. 02, 2022<br><em>Accepted at The Review of Economics and Statistics</em></div>
+                            <p>This paper studies why homeowners default on mortgages using a survey specifically designed for the purpose. I find that "strategic" default with no liquidity trigger is much less common than it appears in other datasets.  But as in other datasets, I still find that many foreclosures are not triggered by negative home equity, contrary to the predictions of almost every model in the literature.</p>
+                            <div class="links">
+                                <a href="https://direct.mit.edu/rest/article-abstract/doi/10.1162/rest_a_01371/117712/What-Triggers-Mortgage-Default-New-Evidence-from?redirectedFrom=fulltext">Published Version</a>
+                                <a href="https://ssrn.com/abstract=4136704">SSRN</a>
+                            </div>
+                        </div>
+
+                        <div class="publication">
+                            <h3>Auto Dealer Loan Intermediation: Consumer Behavior and Competitive Effects</h3>
+                            <div class="authors">Tobias Salz, Andreas Grunewald, David Low, Jonathan Lanning</div>
+                            <div class="journal">NBER Working Paper No. w28136, November 2020<br><em>Revise and resubmit at The American Economic Review</em></div>
+                            <p>This paper studies the intermediation of auto loans through auto dealers using new and comprehensive administrative data. We explore counterfactuals where dealers have no discretion to price loans and final rates are set by lenders instead. We find large gains in consumer surplus from such a policy.</p>
+                            <div class="links">
+                                <a href="https://ssrn.com/abstract=3735703">SSRN</a>
+                            </div>
+                        </div>
+
+                        <div class="publication">
+                            <h3>Measuring the "World" Real Interest Rate</h3>
+                            <div class="authors">David Low, Mervyn King</div>
+                            <div class="journal">NBER Working Paper 19887, February 2014</div>
+                            <p> This note computes a measure of the "world" real interest rate and, where possible, a measure of the implied future real rate. It also makes public our estimates of the "world" real interest rate so they can be used by other researchers.</p>
+                            <div class="links">
+                                <a href="https://www.nber.org/system/files/working_papers/w19887/w19887.pdf">SSRN</a>
+                            </div>
                         </div>
                     </div>
+                </section>
 
-                    <div class="publication">
-                        <h3>An Empirically-Disciplined Theory of Mortgage Default</h3>
-                        <div class="authors">David Low</div>
-                        <div class="journal">CFPB Office of Research Working Paper No. 2021-01, August 2022<br><em>Revised and resubmitted to Review of Financial Studies</em></div>
-                        <p>This paper develops the first structural model of mortgage default in which, as in the data, abovewater default is surprisingly common while underwater default is surprisingly rare. Matching these facts has major policy implications and helps resolve several puzzles in the literature.</p>
-                        <div class="links">
-                            <a href="https://drive.google.com/file/d/1ezoEVk13qKGlV3TGDdU1JlsNvUuWjGET/view">Latest PDF</a>
+                <section id="cfpb-reports">
+                    <h2>CFPB Reports & Public Research</h2>
+
+                    <div class="publications">
+                        <div class="publication">
+                            <h3>Examining the potential impact of high vehicle costs on Americans with deep subprime credit scores</h3>
+                            <div class="authors">Jonathan Hawkins-Pierot, David Low</div>
+                            <div class="journal">CFPB Blog Post, September 2022</div>
+                            <p>The dramatic increase in vehicle prices during the COVID pandemic appears to have priced many deep subprime borrowers out of the market.</p>
+                            <div class="links">
+                                <a href="https://www.consumerfinance.gov/about-us/blog/examining-potential-impact-of-high-vehicle-costs-on-americans-with-deep-subprime-credit-scores/">CFPB Blog</a>
+                            </div>
+                        </div>
+
+                        <div class="publication">
+                            <h3>Subprime Auto Loan Outcomes by Lender Type</h3>
+                            <div class="authors">David Low, Jasper Clarkberg, Jack Gardner</div>
+                            <div class="journal">CFPB Office of Research Reports Series No. 21-12, September 2021</div>
+                            <p>This report examines how much of the variation in interest rates among subprime auto loans can be explained by differences in default rates. We find that differences in default rates could explain some of the average differences in interest rates across lender types, but cannot explain all of the average differences. These results mean that differences in default risk alone are unlikely to fully explain differences in interest rates charged by different types of auto lenders.</p>
+                            <div class="links">
+                                <a href="https://www.consumerfinance.gov/data-research/research-reports/subprime-auto-loan-outcomes-lender-type/">CFPB Report</a>
+                            </div>
+                        </div>
+
+                        <div class="publication">
+                            <h3>Characteristics of Mortgage Borrowers During the COVID-19 Pandemic</h3>
+                            <div class="authors">Erik Durbin, Greta Li, David Low, Judith Ricks</div>
+                            <div class="journal">CFPB Special Issue Brief, May 2021</div>
+                            <p>This report explores the characteristics, including demographics, of mortgage borrowers in forbearance or delinquent during the COVID-19 pandemic. The data show that a significant share of these borrowers were minorities, lived in majority-minority tracts, and lived in relatively lower-income areas.</p>
+                            <div class="links">
+                                <a href="https://ssrn.com/abstract=3911463">SSRN</a>
+                            </div>
+                        </div>
+
+                        <div class="publication">
+                            <h3>Frequent Overdrafters</h3>
+                            <div class="authors">David Low, Éva Nagypál, Leslie Parrish, Akaki Skhirtladze, Corey Stone</div>
+                            <div class="journal">CFPB Data Point Series No. 17-3, August 2017</div>
+                            <p>This Data Point focuses on checking accounts with frequent overdrafts or NSFs. We find that frequent overdrafters account for nine percent of all accounts but paid 79 percent of all overdraft and NSF fees. Frequent overdrafters tend to be more credit constrained than non-overdrafters or infrequent overdrafters.</p>
+                            <div class="links">
+                                <a href="https://ssrn.com/abstract=3288839">SSRN</a>
+                            </div>
                         </div>
                     </div>
+                </section>
+            </div>
+        </main>
 
-                    <div class="publication">
-                        <h3>What Triggers Mortgage Default? New Evidence from Linked Administrative and Survey Data</h3>
-                        <div class="authors">David Low</div>
-                        <div class="journal">CFPB Office of Research Working Paper No. 02, 2022<br><em>Accepted at The Review of Economics and Statistics</em></div>
-                        <p>This paper studies why homeowners default on mortgages using a survey specifically designed for the purpose. I find that "strategic" default with no liquidity trigger is much less common than it appears in other datasets.  But as in other datasets, I still find that many foreclosures are not triggered by negative home equity, contrary to the predictions of almost every model in the literature.</p>
-                        <div class="links">
-                            <a href="https://direct.mit.edu/rest/article-abstract/doi/10.1162/rest_a_01371/117712/What-Triggers-Mortgage-Default-New-Evidence-from?redirectedFrom=fulltext">Published Version</a>
-                            <a href="https://ssrn.com/abstract=4136704">SSRN</a>
-                        </div>
-                    </div>
-
-                    <div class="publication">
-                        <h3>Auto Dealer Loan Intermediation: Consumer Behavior and Competitive Effects</h3>
-                        <div class="authors">Tobias Salz, Andreas Grunewald, David Low, Jonathan Lanning</div>
-                        <div class="journal">NBER Working Paper No. w28136, November 2020<br><em>Revise and resubmit at The American Economic Review</em></div>
-                        <p>This paper studies the intermediation of auto loans through auto dealers using new and comprehensive administrative data. We explore counterfactuals where dealers have no discretion to price loans and final rates are set by lenders instead. We find large gains in consumer surplus from such a policy.</p>
-                        <div class="links">
-                            <a href="https://ssrn.com/abstract=3735703">SSRN</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="publications">
-                    <div class="publication">
-                        <h3>Measuring the "World" Real Interest Rate</h3>
-                        <div class="authors">David Low, Mervyn King</div>
-                        <div class="journal">NBER Working Paper 19887, February 2014</div>
-                        <p> This note computes a measure of the "world" real interest rate and, where possible, a measure of the implied future real rate. It also makes public our estimates of the "world" real interest rate so they can be used by other researchers.</p>
-                        <div class="links">
-                            <a href="https://www.nber.org/system/files/working_papers/w19887/w19887.pdf">SSRN</a>
-                        </div>
-                    </div>
-                    
-            </section>
-
-            <section id="cfpb-reports">
-                <h2>CFPB Reports & Public Research</h2>
-
-
-
-                <div class="publications">
-
-                    <div class="publication">
-                        <h3>Examining the potential impact of high vehicle costs on Americans with deep subprime credit scores</h3>
-                        <div class="authors">Jonathan Hawkins-Pierot, David Low</div>
-                        <div class="journal">CFPB Blog Post, September 2022</div>
-                        <p>The dramatic increase in vehicle prices during the COVID pandemic appears to have priced many deep subprime borrowers out of the market.</p>
-                        <div class="links">
-                            <a href="https://www.consumerfinance.gov/about-us/blog/examining-potential-impact-of-high-vehicle-costs-on-americans-with-deep-subprime-credit-scores/">CFPB Blog</a>
-                        </div>
-                    </div>
-                </div>
-
-                    <div class="publication">
-                        <h3>Subprime Auto Loan Outcomes by Lender Type</h3>
-                        <div class="authors">David Low, Jasper Clarkberg, Jack Gardner</div>
-                        <div class="journal">CFPB Office of Research Reports Series No. 21-12, September 2021</div>
-                        <p>This report examines how much of the variation in interest rates among subprime auto loans can be explained by differences in default rates. We find that differences in default rates could explain some of the average differences in interest rates across lender types, but cannot explain all of the average differences. These results mean that differences in default risk alone are unlikely to fully explain differences in interest rates charged by different types of auto lenders.</p>
-                        <div class="links">
-                            <a href="https://www.consumerfinance.gov/data-research/research-reports/subprime-auto-loan-outcomes-lender-type/">CFPB Report</a>
-                        </div>
-                    </div>
-
-                    <div class="publication">
-                        <h3>Characteristics of Mortgage Borrowers During the COVID-19 Pandemic</h3>
-                        <div class="authors">Erik Durbin, Greta Li, David Low, Judith Ricks</div>
-                        <div class="journal">CFPB Special Issue Brief, May 2021</div>
-                        <p>This report explores the characteristics, including demographics, of mortgage borrowers in forbearance or delinquent during the COVID-19 pandemic. The data show that a significant share of these borrowers were minorities, lived in majority-minority tracts, and lived in relatively lower-income areas.</p>
-                        <div class="links">
-                            <a href="https://ssrn.com/abstract=3911463">SSRN</a>
-                        </div>
-                    </div>
-
-                    <div class="publication">
-                        <h3>Frequent Overdrafters</h3>
-                        <div class="authors">David Low, Éva Nagypál, Leslie Parrish, Akaki Skhirtladze, Corey Stone</div>
-                        <div class="journal">CFPB Data Point Series No. 17-3, August 2017</div>
-                        <p>This Data Point focuses on checking accounts with frequent overdrafts or NSFs. We find that frequent overdrafters account for nine percent of all accounts but paid 79 percent of all overdraft and NSF fees. Frequent overdrafters tend to be more credit constrained than non-overdrafters or infrequent overdrafters.</p>
-                        <div class="links">
-                            <a href="https://ssrn.com/abstract=3288839">SSRN</a>
-                        </div>
-                    </div>
-
-            </section>
-
-        </div>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 David Low. All rights reserved.</p>
-        </div>
-    </footer>
+        <footer>
+            <div class="container-centered">
+                <p>&copy; 2025 David Low. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
 </body>
 </html>
